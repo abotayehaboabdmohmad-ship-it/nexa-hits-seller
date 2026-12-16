@@ -1,0 +1,22 @@
+services:
+  - type: worker
+    name: nexa-hits-seller
+    env: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: python seller/bot.py
+    disk:
+      name: seller-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: CHECKER_DIR
+        value: /opt/render/project/src/checker
+      - key: NEXA_DIR
+        value: /opt/render/project/src/nexa
+      - key: CRUNCHY_SELLER_DB
+        value: /data/crunchy_seller.db
+      - key: CRUNCHY_SELLER_TOKEN
+        sync: false
